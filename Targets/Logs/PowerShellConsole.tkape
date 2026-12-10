@@ -1,13 +1,13 @@
 Description: PowerShell Console Log File
 Author: Mike Cary, 2thewes, Vikas Singh
-Version: 1.2
+Version: 1.3
 Id: efa4332a-89eb-430c-ab61-006a9e6620d7
 RecreateDirectories: true
 Targets:
     -
         Name: PowerShell Console Log
         Category: PowerShellConsoleLog
-        Path: C:\Users\%user%\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadline\
+        Path: C:\Users\%user%\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine\
         FileMask: '*_history.txt'
     -
         Name: PowerShell Console Log Systemprofile
