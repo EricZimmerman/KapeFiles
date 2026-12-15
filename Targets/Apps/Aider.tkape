@@ -1,0 +1,73 @@
+Description: Aider (AI pair programming CLI) user-level configuration, fallback histories, analytics, and install metadata
+Author: h4sec
+Version: 1.0
+Id: 73ad316e-8c84-4c83-85c1-60b1b5e62501
+RecreateDirectories: true
+Targets:
+    -
+        Name: Aider Configuration
+        Category: Apps
+        Path: C:\Users\%user%\
+        FileMask: '.aider.conf.yml'
+        Comment: 'User-level YAML configuration for model selection, edit format, git/auto-commit behavior, lint/test commands, and analytics preferences'
+    -
+        Name: Aider Model Settings
+        Category: Apps
+        Path: C:\Users\%user%\
+        FileMask: '.aider.model.settings.yml'
+        Comment: 'Custom model parameters and override settings searched in the user home directory'
+    -
+        Name: Aider Model Metadata
+        Category: Apps
+        Path: C:\Users\%user%\
+        FileMask: '.aider.model.metadata.json'
+        Comment: 'Custom model context window and token pricing overrides in the user home directory'
+    -
+        Name: Aider Home Chat History
+        Category: Apps
+        Path: C:\Users\%user%\
+        FileMask: '.aider.chat.history.md'
+        Comment: 'Markdown chat transcript created in %USERPROFILE% when Aider is launched outside a git repository'
+    -
+        Name: Aider Home Input History
+        Category: Apps
+        Path: C:\Users\%user%\
+        FileMask: '.aider.input.history'
+        Comment: 'Prompt-toolkit command and prompt history written in %USERPROFILE% when Aider is launched outside a git repository'
+    -
+        Name: Aider Analytics State
+        Category: Apps
+        Path: C:\Users\%user%\.aider\
+        FileMask: 'analytics.json'
+        Comment: 'Stores analytics opt-in state and a persistent distinct UUID (analytics.py)'
+    -
+        Name: Aider Installation Metadata
+        Category: Apps
+        Path: C:\Users\%user%\.aider\
+        FileMask: 'installs.json'
+        Comment: 'Records installation count and milestone launch metadata'
+    -
+        Name: Aider Version Check Cache
+        Category: Apps
+        Path: C:\Users\%user%\.aider\caches\
+        FileMask: 'versioncheck'
+        Comment: 'Timestamp cache recording the most recent update check on launch (versioncheck.py)'
+
+# Documentation
+# https://github.com/Aider-AI/aider/blob/main/aider/args.py - Default config, model settings/metadata, and history paths
+# https://github.com/Aider-AI/aider/blob/main/aider/main.py - Home-directory installs.json, config search order, and oauth-keys.env loading
+# https://github.com/Aider-AI/aider/blob/main/aider/analytics.py - Path.home() / ".aider" / "analytics.json"
+# https://github.com/Aider-AI/aider/blob/main/aider/versioncheck.py - Path.home() / ".aider" / "caches" / "versioncheck"
+# https://github.com/Aider-AI/aider/blob/main/aider/repomap.py - Per-repo .aider.tags.cache.v<N> SQLite/diskcache repo map
+#
+# Aider stores global state under %USERPROFILE%\.aider\ and searches %USERPROFILE%\ for user-level .aider.conf.yml,
+# .aider.model.settings.yml, and .aider.model.metadata.json. Confirmed on Windows 11 with Aider 0.86.2 after running
+# a session against a local git repository: .aider\analytics.json, .aider\installs.json, .aider\caches\versioncheck, and
+# .aider\caches\model_prices_and_context_window.json were created under %USERPROFILE%, while .aider.chat.history.md and
+# .aider.tags.cache.v4\cache.db were written inside the target repository root.
+#
+# Per-repository .aider.chat.history.md, .aider.input.history, .aider.llm.history, .aider.conf.yml, and
+# .aider.tags.cache.v* directories reside at arbitrary git repository roots across disk and are not swept recursively.
+#
+# Deliberately not collected: .aider\oauth-keys.env (OpenRouter OAuth API key written by onboarding.py) and
+# .aider\caches\model_prices_and_context_window.json (large reproducible pricing lookup cache).
