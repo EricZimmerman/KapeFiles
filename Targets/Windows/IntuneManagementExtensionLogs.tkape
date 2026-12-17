@@ -1,0 +1,20 @@
+Description: Intune Management Extension Logs
+Author: d4ni-exe
+Version: 1.0
+Id: 5613c1ec-649f-4e57-b7c2-7d5b83a9529f
+RecreateDirectories: true
+Targets:
+    -
+        Name: Intune Management Extension Log
+        Category: Logs
+        Path: C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\
+        FileMask: IntuneManagementExtension*.log
+    -
+        Name: Intune Agent Executor Log
+        Category: Logs
+        Path: C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\
+        FileMask: AgentExecutor*.log
+
+# Documentation
+# https://ronnydejong.com/2013/10/05/windows-intune-client-behind-the-scenes-sysctr/
+# https://securityintelligence.com/x-force/detecting-intune-lateral-movement/
