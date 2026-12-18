@@ -1,6 +1,6 @@
 Description: AppXPackages
 Author: Nisarg Suthar
-Version: 1.0
+Version: 1.1
 Id: cda2c952-8d98-456b-8572-019b1c71359e
 RecreateDirectories: true
 Targets:
@@ -25,7 +25,7 @@ Targets:
     -
         Name: AppRepository for AppX
         Category: Apps
-        Path: C:\ProgramData\Microsoft\Windows\AppRepository\Packages\
+        Path: C:\ProgramData\Microsoft\Windows\AppRepository\
         Recursive: true
         FileMask: StateRepository-*.srd
         Comment: "Locates the StateRepository .srd databases."
