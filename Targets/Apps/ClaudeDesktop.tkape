@@ -1,0 +1,512 @@
+Description: Claude Desktop (Anthropic) - chat data, cookies, app state, Cowork partitions, plugins, scheduled tasks, logs and HTTP caches
+Author: Omar Abdelaziz
+Version: 1.0
+Id: 1b80ff92-6643-41b2-9cbb-c7e00055bcea
+RecreateDirectories: true
+Targets:
+    -
+        Name: Claude Desktop IndexedDB
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\IndexedDB\
+        Recursive: true
+        Comment: 'Cached claude.ai conversations, messages and attachment metadata (LevelDB + blob folders)'
+    -
+        Name: Claude Desktop Local Storage
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\Local Storage\
+        Recursive: true
+        Comment: 'LevelDB key/value store: account, organization and UI state; deleted keys are often recoverable'
+    -
+        Name: Claude Desktop Session Storage
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\Session Storage\
+        Recursive: true
+        Comment: 'Per-window LevelDB session state'
+    -
+        Name: Claude Desktop WebStorage
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\WebStorage\
+        Recursive: true
+        Comment: 'Storage buckets (WebStorage\<n>\IndexedDB) and QuotaManager'
+    -
+        Name: Claude Desktop File System
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\File System\
+        Recursive: true
+        Comment: 'Files stored by the web app through the File System API'
+    -
+        Name: Claude Desktop Cookies
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\Network\
+        FileMask: "Cookies*"
+        Comment: 'Chromium cookie database incl. -journal; values are encrypted with the key in Local State'
+    -
+        Name: Claude Desktop Local State
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\
+        FileMask: "Local State"
+        Comment: 'Holds the DPAPI-protected os_crypt key needed to decrypt Cookies, including partition cookies'
+    -
+        Name: Claude Desktop Preferences
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\
+        FileMask: "*Preferences"
+        Comment: 'Chromium Preferences / Secure Preferences'
+    -
+        Name: Claude Desktop DIPS
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\
+        FileMask: "DIPS*"
+        Comment: 'Chromium bounce-tracking (DIPS) database: sites interacted with and when'
+    -
+        Name: Claude Desktop App Configuration
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\
+        FileMask: "config.json"
+        Comment: 'Desktop app configuration (separate from claude_desktop_config.json)'
+    -
+        Name: Claude Desktop Git Worktrees
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\
+        FileMask: "git-worktrees.json"
+        Comment: 'Repositories / worktrees the desktop app worked in'
+    -
+        Name: Claude Desktop Remote and Window State
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\
+        FileMask: "*-state.json"
+        Comment: 'remote-control-state.json, ssh-remote-server-state.json, window-state.json'
+    -
+        Name: Claude Desktop Remote File Downloads
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\
+        FileMask: "remote-*.json"
+        Comment: 'Remote control / remote file download state'
+    -
+        Name: Claude Desktop MCP Tool Toggles
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\
+        FileMask: "mcp-*.json"
+        Comment: 'MCP tools the user enabled or disabled'
+    -
+        Name: Claude Desktop Code Session Settings
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\
+        FileMask: "ccd-*.json"
+        Comment: 'Claude Code Desktop session ids and presets'
+    -
+        Name: Claude Desktop Cowork Settings
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\
+        FileMask: "cowork-*.json"
+        Comment: 'Cowork CLI operations allowed and memory resets'
+    -
+        Name: Claude Desktop Usage History
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\
+        FileMask: "plan-usage-history.json"
+        Comment: 'Plan usage history recorded by the app'
+    -
+        Name: Claude Desktop Launch Markers
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\
+        FileMask: "last-*.json"
+        Comment: 'last-good-load.json / last-run-marks.json: recent app start times'
+    -
+        Name: Claude Desktop Device Identifiers
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\
+        FileMask: "ant-d*"
+        Comment: 'ant-device-registry.json and ant-did: device identifiers for attribution'
+    -
+        Name: Claude Desktop Installed Artifact Apps
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\
+        FileMask: "artifact-apps-*.json"
+        Comment: 'Artifacts installed as desktop apps'
+    -
+        Name: Claude Desktop Scheduled Task Grants
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\scheduled-task-grants\
+        Recursive: true
+        Comment: 'scheduled-tasks.json: scheduled tasks and their permissions (persistence)'
+    -
+        Name: Claude Desktop Plugin List
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\plugin-list\
+        Recursive: true
+        Comment: 'plugins.json / saved.json: installed and saved plugins'
+    -
+        Name: Claude Desktop Plugin Bundles
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\rpm\
+        Recursive: true
+        Comment: 'Installed plugin bundles: manifest.json, plugin.json, .mcp.json, skills'
+    -
+        Name: Claude Desktop Git Shadow
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\git-shadow\
+        Recursive: true
+        Comment: 'Temporary repository roots used by Claude Code in the desktop app'
+    -
+        Name: Claude Desktop Extensions Manifests
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\Claude Extensions\
+        Recursive: true
+        FileMask: "manifest.json"
+        Comment: 'Installed desktop extensions (MCPB) and the MCP servers they provide'
+    -
+        Name: Claude Desktop Extensions Settings
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\Claude Extensions Settings\
+        Recursive: true
+        Comment: 'Per-extension settings'
+    -
+        Name: Claude Desktop Partition IndexedDB
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\Partitions\*\IndexedDB\
+        Recursive: true
+        Comment: 'Cowork/preview partitions (launch-preview-cowork-shared, launch-preview-static, cowork-file-preview); origins show sites opened'
+    -
+        Name: Claude Desktop Partition Local Storage
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\Partitions\*\Local Storage\
+        Recursive: true
+        Comment: 'Local Storage of Cowork/preview partitions'
+    -
+        Name: Claude Desktop Partition Session Storage
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\Partitions\*\Session Storage\
+        Recursive: true
+        Comment: 'Session Storage of Cowork/preview partitions'
+    -
+        Name: Claude Desktop Partition WebStorage
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\Partitions\*\WebStorage\
+        Recursive: true
+        Comment: 'Storage buckets of Cowork/preview partitions'
+    -
+        Name: Claude Desktop Partition Cookies
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\Partitions\*\Network\
+        FileMask: "Cookies*"
+        Comment: 'Cookies set by sites opened in Cowork/preview partitions; decrypt with the parent Local State'
+    -
+        Name: Claude Desktop Partition DIPS
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\Partitions\*\
+        FileMask: "DIPS*"
+        Comment: 'Bounce-tracking database of the partition: sites the agent interacted with and when (partitions keep no History file)'
+    -
+        Name: Claude Desktop Partition Preferences
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\Partitions\*\
+        FileMask: "Preferences"
+        Comment: 'Partition preferences'
+    -
+        Name: Claude Desktop Logs
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\logs\
+        Recursive: true
+        Comment: 'Older builds log here; current builds log to AppData\Local\Claude\logs'
+    -
+        Name: Claude Desktop IndexedDB (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\IndexedDB\
+        Recursive: true
+        Comment: 'Cached claude.ai conversations, messages and attachment metadata (LevelDB + blob folders)'
+    -
+        Name: Claude Desktop Local Storage (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\Local Storage\
+        Recursive: true
+        Comment: 'LevelDB key/value store: account, organization and UI state; deleted keys are often recoverable'
+    -
+        Name: Claude Desktop Session Storage (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\Session Storage\
+        Recursive: true
+        Comment: 'Per-window LevelDB session state'
+    -
+        Name: Claude Desktop WebStorage (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\WebStorage\
+        Recursive: true
+        Comment: 'Storage buckets (WebStorage\<n>\IndexedDB) and QuotaManager'
+    -
+        Name: Claude Desktop File System (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\File System\
+        Recursive: true
+        Comment: 'Files stored by the web app through the File System API'
+    -
+        Name: Claude Desktop Cookies (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\Network\
+        FileMask: "Cookies*"
+        Comment: 'Chromium cookie database incl. -journal; values are encrypted with the key in Local State'
+    -
+        Name: Claude Desktop Local State (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\
+        FileMask: "Local State"
+        Comment: 'Holds the DPAPI-protected os_crypt key needed to decrypt Cookies, including partition cookies'
+    -
+        Name: Claude Desktop Preferences (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\
+        FileMask: "*Preferences"
+        Comment: 'Chromium Preferences / Secure Preferences'
+    -
+        Name: Claude Desktop DIPS (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\
+        FileMask: "DIPS*"
+        Comment: 'Chromium bounce-tracking (DIPS) database: sites interacted with and when'
+    -
+        Name: Claude Desktop App Configuration (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\
+        FileMask: "config.json"
+        Comment: 'Desktop app configuration (separate from claude_desktop_config.json)'
+    -
+        Name: Claude Desktop Git Worktrees (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\
+        FileMask: "git-worktrees.json"
+        Comment: 'Repositories / worktrees the desktop app worked in'
+    -
+        Name: Claude Desktop Remote and Window State (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\
+        FileMask: "*-state.json"
+        Comment: 'remote-control-state.json, ssh-remote-server-state.json, window-state.json'
+    -
+        Name: Claude Desktop Remote File Downloads (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\
+        FileMask: "remote-*.json"
+        Comment: 'Remote control / remote file download state'
+    -
+        Name: Claude Desktop MCP Tool Toggles (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\
+        FileMask: "mcp-*.json"
+        Comment: 'MCP tools the user enabled or disabled'
+    -
+        Name: Claude Desktop Code Session Settings (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\
+        FileMask: "ccd-*.json"
+        Comment: 'Claude Code Desktop session ids and presets'
+    -
+        Name: Claude Desktop Cowork Settings (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\
+        FileMask: "cowork-*.json"
+        Comment: 'Cowork CLI operations allowed and memory resets'
+    -
+        Name: Claude Desktop Usage History (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\
+        FileMask: "plan-usage-history.json"
+        Comment: 'Plan usage history recorded by the app'
+    -
+        Name: Claude Desktop Launch Markers (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\
+        FileMask: "last-*.json"
+        Comment: 'last-good-load.json / last-run-marks.json: recent app start times'
+    -
+        Name: Claude Desktop Device Identifiers (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\
+        FileMask: "ant-d*"
+        Comment: 'ant-device-registry.json and ant-did: device identifiers for attribution'
+    -
+        Name: Claude Desktop Installed Artifact Apps (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\
+        FileMask: "artifact-apps-*.json"
+        Comment: 'Artifacts installed as desktop apps'
+    -
+        Name: Claude Desktop Scheduled Task Grants (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scheduled-task-grants\
+        Recursive: true
+        Comment: 'scheduled-tasks.json: scheduled tasks and their permissions (persistence)'
+    -
+        Name: Claude Desktop Plugin List (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\plugin-list\
+        Recursive: true
+        Comment: 'plugins.json / saved.json: installed and saved plugins'
+    -
+        Name: Claude Desktop Plugin Bundles (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\rpm\
+        Recursive: true
+        Comment: 'Installed plugin bundles: manifest.json, plugin.json, .mcp.json, skills'
+    -
+        Name: Claude Desktop Git Shadow (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\git-shadow\
+        Recursive: true
+        Comment: 'Temporary repository roots used by Claude Code in the desktop app'
+    -
+        Name: Claude Desktop Extensions Manifests (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\Claude Extensions\
+        Recursive: true
+        FileMask: "manifest.json"
+        Comment: 'Installed desktop extensions (MCPB) and the MCP servers they provide'
+    -
+        Name: Claude Desktop Extensions Settings (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\Claude Extensions Settings\
+        Recursive: true
+        Comment: 'Per-extension settings'
+    -
+        Name: Claude Desktop Partition IndexedDB (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\Partitions\*\IndexedDB\
+        Recursive: true
+        Comment: 'Cowork/preview partitions (launch-preview-cowork-shared, launch-preview-static, cowork-file-preview); origins show sites opened'
+    -
+        Name: Claude Desktop Partition Local Storage (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\Partitions\*\Local Storage\
+        Recursive: true
+        Comment: 'Local Storage of Cowork/preview partitions'
+    -
+        Name: Claude Desktop Partition Session Storage (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\Partitions\*\Session Storage\
+        Recursive: true
+        Comment: 'Session Storage of Cowork/preview partitions'
+    -
+        Name: Claude Desktop Partition WebStorage (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\Partitions\*\WebStorage\
+        Recursive: true
+        Comment: 'Storage buckets of Cowork/preview partitions'
+    -
+        Name: Claude Desktop Partition Cookies (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\Partitions\*\Network\
+        FileMask: "Cookies*"
+        Comment: 'Cookies set by sites opened in Cowork/preview partitions; decrypt with the parent Local State'
+    -
+        Name: Claude Desktop Partition DIPS (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\Partitions\*\
+        FileMask: "DIPS*"
+        Comment: 'Bounce-tracking database of the partition: sites the agent interacted with and when (partitions keep no History file)'
+    -
+        Name: Claude Desktop Partition Preferences (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\Partitions\*\
+        FileMask: "Preferences"
+        Comment: 'Partition preferences'
+    -
+        Name: Claude Desktop Logs (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\logs\
+        Recursive: true
+        Comment: 'Older builds log here; current builds log to AppData\Local\Claude\logs'
+    -
+        Name: Claude Desktop Logs (LocalAppData)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude\logs\
+        Recursive: true
+        Comment: 'main*.log, claude.ai-web.log, mcp*.log, coworkd.log, cowork_vm_node.log, in-app-browser.log, chrome-native-host.log, remote-control.log, ssh.log'
+    -
+        Name: Claude Desktop Third-Party Inference Config
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude-3p\
+        FileMask: "claude_desktop_config.json"
+        Comment: 'MCP configuration used when Claude Desktop runs against a third-party inference provider'
+    -
+        Name: Claude Desktop Third-Party Inference Config (LocalAppData)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-3p\
+        FileMask: "claude_desktop_config.json"
+        Comment: 'As above, LocalAppData location'
+    -
+        Name: Claude Desktop Settings (MSIX)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Packages\Claude_pzs8sxrjxfjjc\Settings\
+        FileMask: "settings.dat"
+        Comment: 'Application registry hive for the MSIX package'
+    -
+        Name: Claude Desktop Embedded Claude Code Sessions (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\claude-code-sessions\
+        Recursive: true
+        Comment: 'Claude Code sessions run inside Claude Desktop. The %APPDATA%\Claude\ and package LocalCache equivalents are collected by ClaudeCode.tkape'
+    -
+        Name: Claude Desktop Cowork Agent Sessions (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\local-agent-mode-sessions\
+        Recursive: true
+        Comment: 'Cowork (local agent mode) session state'
+    -
+        Name: Claude Desktop MCP Configuration (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\
+        FileMask: "claude_desktop_config.json"
+        Comment: 'MCP server configuration (servers, commands, arguments). Can contain API keys in env blocks'
+    -
+        Name: Claude Desktop Data Migration Marker (MSIX)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Packages\Claude_pzs8sxrjxfjjc\LocalCache\Roaming\Claude\
+        FileMask: ".user-data-left.*"
+        Comment: 'Left behind when Claude Desktop moved its data from the package LocalCache to Claude-Data; its timestamps date the migration'
+    -
+        Name: Claude Desktop HTTP Cache
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\Cache\
+        Recursive: true
+        Comment: 'Chromium disk cache (Cache_Data, incl. sqldb* files); can hold API responses with conversation content'
+    -
+        Name: Claude Desktop Partition HTTP Cache
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Claude\Partitions\*\Cache\
+        Recursive: true
+        Comment: 'HTTP cache of pages opened in Cowork/preview partitions; one partition cache reached ~780 MB'
+    -
+        Name: Claude Desktop HTTP Cache (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\Cache\
+        Recursive: true
+        Comment: 'Chromium disk cache (Cache_Data, incl. sqldb* files); can hold API responses with conversation content'
+    -
+        Name: Claude Desktop Partition HTTP Cache (Claude-Data)
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\Partitions\*\Cache\
+        Recursive: true
+        Comment: 'HTTP cache of pages opened in Cowork/preview partitions; one partition cache reached ~780 MB'
+
+# Documentation
+# Claude Desktop is an Electron (Chromium) app. Validated on two Windows 11 systems running the Microsoft Store / MSIX build
+# 19.28495.1.0 (package Claude_pzs8sxrjxfjjc). The Chromium profile location depends on when the profile was created:
+#   %APPDATA%\Claude\                                 profile created by older builds (observed with data back to 2026-04)
+#   %LOCALAPPDATA%\Claude-Data\claude_pzs8sxrjxfjjc\  profile created/migrated by current MSIX builds; the package
+#                                                     LocalCache\Roaming\Claude\ then holds only a .user-data-left.* marker
+# Partitions\<name>\ are separate Chromium sessions: launch-preview-cowork-shared and launch-preview-static (Cowork web
+# previews) and cowork-file-preview. They keep no History database; their DIPS database and storage origins record sites
+# the agent interacted with.
+# The profile root holds small JSON state files written by the desktop app (git-worktrees.json, ssh-remote-server-state.json,
+# remote-control-state.json, mcp-user-tool-toggles.json, plan-usage-history.json, ...); they are collected by name.
+# Deliberately NOT collected:
+#   - Secrets: buddy-tokens.json and spaces-present\ (link keys).
+#   - Size: vm_bundles\ (Cowork VM image, 8.7-8.9 GB observed), claude-code\ and claude-code-vm\ (bundled Claude Code
+#     binaries, ~300 MB per version), Code Cache\, GPUCache\, Shared Dictionary\.
+# Embedded Claude Code sessions, Cowork sessions (local-agent-mode-sessions\) and claude_desktop_config.json under
+# %APPDATA%\Claude\ and the package LocalCache are collected by ClaudeCode.tkape; the Claude-Data copies are collected here.
+# claude_desktop_config.json can contain API keys in MCP server env blocks.
+# Decrypting Cookies offline needs Local State plus the user's DPAPI master keys (AppData\Roaming\Microsoft\Protect\),
+# which Chromium.tkape already collects.
+# HTTP caches (Cache\ and Partitions\*\Cache\) are collected: 58-212 MB for the app cache and up to ~780 MB for a
+# Cowork preview partition cache were observed, so expect most of the collection size to come from them. Current builds use
+# Chromium's SQL disk-cache backend (Cache_Data\sqldb0..N + -wal) alongside classic Simple Cache files.
