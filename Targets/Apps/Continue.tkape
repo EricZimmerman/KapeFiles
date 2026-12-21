@@ -1,0 +1,16 @@
+Description: Continue (continue.dev) AI coding agent configuration, prompts, rules, and chat session histories
+Author: h4sec
+Version: 1.0
+Id: 3738e0cc-0409-43ff-9b9b-69beab50adde
+RecreateDirectories: true
+Targets:
+    -
+        Name: Continue User Directory
+        Category: Apps
+        Path: C:\Users\%user%\.continue\
+        Recursive: true
+        Comment: 'User-level Continue configuration (config.yaml, config.json, config.ts), rules, MCP servers, and sessions\'
+
+# Documentation
+# https://docs.continue.dev/reference
+#   - Global configuration and local session histories live under %USERPROFILE%\.continue\

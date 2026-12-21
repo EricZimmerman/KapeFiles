@@ -1,0 +1,33 @@
+Description: OpenClaw AI agent session transcripts (including deleted/reset), configuration, and credential stores
+Author: h4sec
+Version: 1.0
+Id: 946d1992-c4d1-45f2-ba32-44f6b57c9583
+RecreateDirectories: true
+Targets:
+    -
+        Name: OpenClaw Home Directory
+        Category: Apps
+        Path: C:\Users\%user%\.openclaw\
+        Recursive: true
+        Comment: 'OpenClaw configuration, SQLite agent/memory stores, encrypted credentials, and JSONL transcripts'
+    -
+        Name: OpenClaw Legacy Clawdbot Directory
+        Category: Apps
+        Path: C:\Users\%user%\.clawdbot\
+        Recursive: true
+        Comment: 'Legacy Clawdbot directory retained by upgraded installations'
+    -
+        Name: OpenClaw Legacy Moltbot Directory
+        Category: Apps
+        Path: C:\Users\%user%\.moltbot\
+        Recursive: true
+        Comment: 'Legacy Moltbot directory retained by upgraded installations'
+    -
+        Name: OpenClaw Legacy Moldbot Directory
+        Category: Apps
+        Path: C:\Users\%user%\.moldbot\
+        Recursive: true
+        Comment: 'Legacy Moldbot directory retained by upgraded installations'
+
+# Documentation
+# Collects OpenClaw and legacy naming directories under %USERPROFILE%.

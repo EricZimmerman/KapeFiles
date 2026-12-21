@@ -1,6 +1,6 @@
-Description: AI coding agent harnesses (Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, OpenCode, Cursor, Cline, Roo Code, Aider, Windsurf, Zed, Amp, Kiro) and the IDE that hosts their extensions
+Description: AI coding agent harnesses (Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, OpenCode, Cursor, Cline, Roo Code, Aider, Windsurf, Zed, Amp, Kiro, Goose, Continue, OpenClaw) and the IDE that hosts their extensions
 Author: Eric Capuano
-Version: 1.4
+Version: 1.5
 Id: 4760dcf6-9cf4-4098-80a6-4e5216ff7501
 RecreateDirectories: true
 Targets:
@@ -69,6 +69,21 @@ Targets:
         Category: Apps
         Path: Kiro.tkape
         Comment: 'Kiro AI IDE/CLI global MCP config, steering/skills, global and workspace storage, file history, and logs'
+    -
+        Name: Goose
+        Category: Apps
+        Path: Goose.tkape
+        Comment: 'Goose AI agent configuration, secrets, logs, and session databases'
+    -
+        Name: Continue
+        Category: Apps
+        Path: Continue.tkape
+        Comment: 'Continue AI coding agent configuration, rules, MCP servers, and chat session histories'
+    -
+        Name: OpenClaw
+        Category: Apps
+        Path: OpenClaw.tkape
+        Comment: 'OpenClaw AI agent transcripts, configuration, SQLite stores, and legacy directories'
     -
         Name: Visual Studio Code
         Category: Apps
