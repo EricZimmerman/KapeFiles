@@ -1,0 +1,74 @@
+Description: Windsurf AI editor (Cascade) MCP configuration, global rules/memories, Cascade session stores, VS Code-compatible workspace state, and local file history
+Author: h4sec
+Version: 1.0
+Id: b8d738fb-5f5d-460c-8781-ef4a5758217a
+RecreateDirectories: true
+Targets:
+    -
+        Name: Windsurf Cascade MCP Configuration
+        Category: Apps
+        Path: C:\Users\%user%\.codeium\windsurf\
+        FileMask: 'mcp_config.json'
+        Comment: 'User-level Model Context Protocol (MCP) server configuration loaded by Windsurf Cascade'
+    -
+        Name: Windsurf Cascade Memories and Rules
+        Category: Apps
+        Path: C:\Users\%user%\.codeium\windsurf\memories\
+        Recursive: true
+        Comment: 'Persistent Cascade memories and global_rules.md instructions applied across workspaces'
+    -
+        Name: Windsurf Cascade Session Stores
+        Category: Apps
+        Path: C:\Users\%user%\.codeium\windsurf\cascade\
+        Recursive: true
+        Comment: 'Serialized Cascade conversation/state files (.pb protobuf stores) used for session reconstruction and inventory'
+    -
+        Name: Windsurf Global State Database
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Windsurf\User\globalStorage\
+        FileMask: 'state.vscdb*'
+        Comment: 'VS Code-compatible SQLite global storage database including -wal and -shm sidecars'
+    -
+        Name: Windsurf Global Storage JSON
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Windsurf\User\globalStorage\
+        FileMask: 'storage.json'
+        Comment: 'Window state, recently opened workspaces, and editor profile metadata'
+    -
+        Name: Windsurf Workspace State Databases
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Windsurf\User\workspaceStorage\*\
+        FileMask: 'state.vscdb*'
+        Comment: 'Per-workspace SQLite state databases including -wal and -shm sidecars'
+    -
+        Name: Windsurf Workspace Mapping
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Windsurf\User\workspaceStorage\*\
+        FileMask: 'workspace.json'
+        Comment: 'Maps each hashed workspaceStorage folder back to the workspace directory path'
+    -
+        Name: Windsurf Local File History
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Windsurf\User\History\
+        Recursive: true
+        Comment: 'Timeline copies of edited files (VS Code local history), including agent-driven edits'
+    -
+        Name: Windsurf User Settings
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Windsurf\User\
+        FileMask: 'settings.json'
+        Comment: 'User-level editor and extension configuration'
+
+# Documentation
+# https://docs.windsurf.com/windsurf/cascade/mcp - User-level MCP config at %USERPROFILE%\.codeium\windsurf\mcp_config.json
+# https://docs.windsurf.com/windsurf/cascade/memories - Global rules at %USERPROFILE%\.codeium\windsurf\memories\global_rules.md
+#
+# Windsurf is a VS Code-based IDE that stores editor state under %APPDATA%\Windsurf\User\ (matching the
+# Cursor/VS Code directory layout) and Cascade-specific configuration, global rules/memories, and serialized
+# protobuf session stores under %USERPROFILE%\.codeium\windsurf\.
+#
+# Note: Cascade session files under .codeium\windsurf\cascade\ are encrypted/serialized protobuf stores
+# suitable for inventory, timestamps, and hashing during triage; plaintext workspace MCP configs may also
+# exist at <repo>\.windsurf\mcp_config.json and are not swept recursively across arbitrary repository roots.
+#
+# Deliberately not collected: .codeium\windsurf\installation_id and any authentication/keychain stores.
