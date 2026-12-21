@@ -1,0 +1,55 @@
+Description: Kiro AI IDE/CLI configuration, MCP settings, steering/hooks/specs, global and workspace storage, and logs
+Author: h4sec
+Version: 1.0
+Id: 1893b815-838d-419d-8dfb-ebb084fb0919
+RecreateDirectories: true
+Targets:
+    -
+        Name: Kiro Global Configuration and MCP
+        Category: Apps
+        Path: C:\Users\%user%\.kiro\
+        Recursive: true
+        Comment: 'Global Kiro directory including settings\mcp.json, steering, prompts, skills, agents, and CLI sessions'
+    -
+        Name: Kiro IDE User Settings
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Kiro\User\
+        FileMask: 'settings.json'
+        Comment: 'Kiro IDE user-level settings'
+    -
+        Name: Kiro IDE Keybindings
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Kiro\User\
+        FileMask: 'keybindings.json'
+        Comment: 'Kiro IDE user keybindings'
+    -
+        Name: Kiro IDE Global Storage
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Kiro\User\globalStorage\
+        Recursive: true
+        Comment: 'Global storage including state.vscdb and kiro.kiroagent state/chat histories'
+    -
+        Name: Kiro IDE Workspace Storage
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Kiro\User\workspaceStorage\
+        Recursive: true
+        Comment: 'Per-workspace state.vscdb and chat/agent session storage'
+    -
+        Name: Kiro IDE Local File History
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Kiro\User\History\
+        Recursive: true
+        Comment: 'Local editor file history recording edits made inside Kiro'
+    -
+        Name: Kiro IDE Logs
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Kiro\logs\
+        Recursive: true
+        Comment: 'Kiro IDE session and extension logs'
+
+# Documentation
+# https://kiro.dev/docs/mcp/configuration/
+#   - Global user MCP config lives at %USERPROFILE%\.kiro\settings\mcp.json
+#   - IDE user data follows the VS Code layout under %APPDATA%\Kiro\User\ and %APPDATA%\Kiro\logs\
+#
+# Per-repository .kiro\settings\mcp.json files live at arbitrary workspace roots and are not swept recursively.

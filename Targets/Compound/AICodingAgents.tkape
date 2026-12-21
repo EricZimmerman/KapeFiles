@@ -1,6 +1,6 @@
-Description: AI coding agent harnesses (Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, OpenCode, Cursor, Cline, Roo Code, Aider, Windsurf, Zed) and the IDE that hosts their extensions
+Description: AI coding agent harnesses (Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, OpenCode, Cursor, Cline, Roo Code, Aider, Windsurf, Zed, Amp, Kiro) and the IDE that hosts their extensions
 Author: Eric Capuano
-Version: 1.3
+Version: 1.4
 Id: 4760dcf6-9cf4-4098-80a6-4e5216ff7501
 RecreateDirectories: true
 Targets:
@@ -60,6 +60,16 @@ Targets:
         Path: Zed.tkape
         Comment: 'Zed editor configuration, AGENTS.md instructions, assistant prompts, SQLite databases, external agents, and logs'
     -
+        Name: Amp
+        Category: Apps
+        Path: Amp.tkape
+        Comment: 'Amp CLI user configuration, secrets/local share data, and local thread metadata'
+    -
+        Name: Kiro
+        Category: Apps
+        Path: Kiro.tkape
+        Comment: 'Kiro AI IDE/CLI global MCP config, steering/skills, global and workspace storage, file history, and logs'
+    -
         Name: Visual Studio Code
         Category: Apps
         Path: VisualStudioCode.tkape
@@ -69,4 +79,3 @@ Targets:
 # Agentic coding tools run shell commands, edit files, and reach network services on behalf of a user, and they keep
 # verbose local transcripts of everything they did. This compound Target gathers those transcripts and configuration for
 # the major harnesses so an examiner can reconstruct prompts, commands executed, files changed, MCP servers and hooks.
-# Candidates for future addition once their Windows locations are verified: Amp, Kiro.
