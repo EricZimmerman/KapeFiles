@@ -1,6 +1,6 @@
-Description: AI coding agent harnesses (Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, OpenCode, Cursor, Cline, Roo Code, Aider, Windsurf, Zed, Amp, Kiro, Goose, Continue, OpenClaw) and the IDE that hosts their extensions
+Description: AI coding agent harnesses (Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, OpenCode, Cursor, Cline, Roo Code, Aider, Windsurf, Zed, Amp, Kiro, Goose, Continue, OpenClaw, Amazon Q Developer, Trae) and the IDE that hosts their extensions
 Author: Eric Capuano
-Version: 1.5
+Version: 1.6
 Id: 4760dcf6-9cf4-4098-80a6-4e5216ff7501
 RecreateDirectories: true
 Targets:
@@ -84,6 +84,16 @@ Targets:
         Category: Apps
         Path: OpenClaw.tkape
         Comment: 'OpenClaw AI agent transcripts, configuration, SQLite stores, and legacy directories'
+    -
+        Name: Amazon Q Developer
+        Category: Apps
+        Path: AmazonQ.tkape
+        Comment: 'Amazon Q Developer CLI and IDE configuration, MCP config, history, and local state database'
+    -
+        Name: Trae
+        Category: Apps
+        Path: Trae.tkape
+        Comment: 'Trae AI IDE configuration, MCP settings, global/workspace storage, settings, and logs'
     -
         Name: Visual Studio Code
         Category: Apps

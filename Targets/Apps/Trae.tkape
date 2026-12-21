@@ -1,0 +1,39 @@
+Description: Trae AI IDE
+Author: h4sec
+Version: 1.0
+Id: adb3a4c2-9c2d-4c33-974f-74f345fb0dff
+RecreateDirectories: true
+Targets:
+    -
+        Name: Trae - User Config and MCP
+        Category: Apps
+        Path: C:\Users\%user%\.trae\
+        Recursive: true
+        Comment: "Locates Trae user configuration, MCP settings, hooks, and rules"
+    -
+        Name: Trae - Global Storage
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Trae\User\globalStorage\
+        Recursive: true
+        Comment: "Locates Trae global state databases and extension storage"
+    -
+        Name: Trae - Workspace Storage
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Trae\User\workspaceStorage\
+        Recursive: true
+        Comment: "Locates Trae per-workspace state databases and session storage"
+    -
+        Name: Trae - User Settings
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Trae\User\
+        FileMask: settings.json
+        Comment: "Locates Trae user settings.json"
+    -
+        Name: Trae - Logs
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Trae\logs\
+        Recursive: true
+        Comment: "Locates Trae application and extension host logs"
+
+# Documentation
+# https://docs.trae.ai/ide/model-context-protocol
