@@ -1,0 +1,29 @@
+Description: Goose (Block) open-source AI agent configuration, secrets, logs, and session databases
+Author: h4sec
+Version: 1.0
+Id: 4432e468-a67a-4a50-b8c2-263cd325919a
+RecreateDirectories: true
+Targets:
+    -
+        Name: Goose AppData Roaming
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Block\goose\
+        Recursive: true
+        Comment: 'Windows Goose configuration (config\config.yaml, secrets.yaml), logs, and local state'
+    -
+        Name: Goose AppData Local
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Block\goose\
+        Recursive: true
+        Comment: 'Windows Goose local data and session databases (if stored under LocalAppData)'
+    -
+        Name: Goose User Dot Config
+        Category: Apps
+        Path: C:\Users\%user%\.config\goose\
+        Recursive: true
+        Comment: 'Cross-platform fallback configuration directory used by CLI/MSYS2/Git Bash setups'
+
+# Documentation
+# https://block.github.io/goose/docs/guides/config-files/
+#   - Windows config resides at %APPDATA%\Block\goose\config\config.yaml and secrets.yaml
+#   - Unix-style setups may also populate %USERPROFILE%\.config\goose\
