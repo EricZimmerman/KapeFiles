@@ -1,0 +1,29 @@
+Description: Amp (Sourcegraph) CLI configuration, local data, thread metadata, and credential files
+Author: h4sec
+Version: 1.0
+Id: 2152e9d8-3cc7-48b8-8f06-8b22082035a0
+RecreateDirectories: true
+Targets:
+    -
+        Name: Amp CLI Configuration
+        Category: Apps
+        Path: C:\Users\%user%\.config\amp\
+        Recursive: true
+        Comment: 'User-level Amp configuration (settings.json / settings.jsonc)'
+    -
+        Name: Amp CLI Local Share Data
+        Category: Apps
+        Path: C:\Users\%user%\.local\share\amp\
+        Recursive: true
+        Comment: 'Amp CLI local data directory (secrets.json, logs, and local thread references)'
+    -
+        Name: Amp CLI LocalAppData
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\amp\
+        Recursive: true
+        Comment: 'Windows local application data directory used by Amp builds for caches, logs, and thread metadata'
+
+# Documentation
+# User-level configuration resides at %USERPROFILE%\.config\amp\settings.json (or settings.jsonc),
+# with local data/state under %USERPROFILE%\.local\share\amp\ and %LOCALAPPDATA%\amp\.
+# Per-repository settings (.amp\settings.json) live at arbitrary project roots and are not swept recursively.
