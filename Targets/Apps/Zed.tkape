@@ -1,0 +1,57 @@
+Description: Zed editor configuration, personal agent instructions (AGENTS.md), assistant prompts, SQLite state/thread databases, external agent caches, and logs
+Author: h4sec
+Version: 1.0
+Id: 927cb9e0-1ad2-463e-addd-2bf44043bbca
+RecreateDirectories: true
+Targets:
+    -
+        Name: Zed User Configuration
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Zed\
+        FileMask: 'settings*.json'
+        Comment: 'User-level Zed editor, LLM provider, and MCP context server configuration (settings.json and settings_backup.json)'
+    -
+        Name: Zed Keymap Tasks and Debug Configuration
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Zed\
+        FileMask: '*.json'
+        Comment: 'User-level keymap.json, keymap_backup.json, tasks.json, and debug.json configuration files'
+    -
+        Name: Zed Personal Agent Instructions
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Zed\
+        FileMask: 'AGENTS.md'
+        Comment: 'Personal agent instructions loaded into the native Zed agent system prompt across projects'
+    -
+        Name: Zed Prompts
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Zed\prompts\
+        Recursive: true
+        Comment: 'Saved prompts and prompt templates for the Zed Assistant/Agent'
+    -
+        Name: Zed Databases
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Zed\db\
+        Recursive: true
+        Comment: 'Local SQLite databases storing workspace state and channel/thread metadata'
+    -
+        Name: Zed Logs
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Zed\logs\
+        Recursive: true
+        Comment: 'Application log files (Zed.log and Zed.log.old)'
+    -
+        Name: Zed External Agents Inventory
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Zed\external_agents\
+        Recursive: true
+        Comment: 'Downloaded external agent server binaries and metadata managed by Zed'
+
+# Documentation
+# https://github.com/zed-industries/zed/blob/main/crates/paths/src/paths.rs
+#   - config_dir() resolves to %APPDATA%\Zed on Windows (settings.json, settings_backup.json,
+#     keymap.json, tasks.json, debug.json, AGENTS.md, prompts\)
+#   - data_dir() resolves to %LOCALAPPDATA%\Zed on Windows (db\, logs\, external_agents\)
+#
+# Per-repository rule files (.rules, AGENTS.md, .zed\settings.json) live at arbitrary project
+# roots across disk and are not swept recursively.
