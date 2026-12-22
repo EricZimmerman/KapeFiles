@@ -1,0 +1,22 @@
+Description: Amazon Q Developer CLI and IDE extensions
+Author: h4sec
+Version: 1.0
+Id: 20a12826-a6e5-41c7-a162-2f24ee9ef67e
+RecreateDirectories: true
+Targets:
+    -
+        Name: Amazon Q Developer - Configuration and History
+        Category: Apps
+        Path: C:\Users\%user%\.aws\amazonq\
+        Recursive: true
+        Comment: "Locates Amazon Q Developer config, default/custom agent JSON, mcp.json, and chat history files"
+    -
+        Name: Amazon Q Developer - Local State Database
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\amazon-q\
+        Recursive: true
+        Comment: "Locates Amazon Q Developer CLI local data.sqlite3 state store if present"
+
+# Documentation
+# https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/command-line-mcp-configuration.html
+# https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security-privacy.html
