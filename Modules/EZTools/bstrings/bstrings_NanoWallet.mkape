@@ -1,0 +1,19 @@
+Description: Use bstrings to GREP for Nano (XNO) Wallets
+Category: KeywordSearches
+Author: dhyabi2
+Version: 1.0
+Id: d2cf6210-1e92-49bc-ad2c-aa19203b1097
+BinaryUrl: https://download.ericzimmermanstools.com/bstrings.zip
+ExportFormat: txt
+Processors:
+    -
+        Executable: bstrings.exe
+        CommandLine: -d %sourceDirectory% -o '%destinationDirectory%' --lr "(nano|xrb)_[13][13-9a-km-uw-z]{59}"
+        ExportFormat: txt
+        ExportFile: NanoWallets.txt
+
+# Documentation
+# https://github.com/EricZimmerman/bstrings
+# https://docs.nano.org/integration-guides/the-basics/#account-public-address
+# bstrings has no built-in Nano pattern, so this module passes the address format as a custom regex to --lr
+# A Nano account address is "nano_" (or the legacy "xrb_") followed by 60 base32 characters, the first of which is 1 or 3
