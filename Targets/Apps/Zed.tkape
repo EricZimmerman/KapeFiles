@@ -1,6 +1,6 @@
 Description: Zed editor configuration, personal agent instructions (AGENTS.md), assistant prompts, SQLite state/thread databases, external agent caches, and logs
 Author: h4sec
-Version: 1.0
+Version: 1.1
 Id: 927cb9e0-1ad2-463e-addd-2bf44043bbca
 RecreateDirectories: true
 Targets:
@@ -25,15 +25,27 @@ Targets:
     -
         Name: Zed Prompts
         Category: Apps
-        Path: C:\Users\%user%\AppData\Roaming\Zed\prompts\
+        Path: C:\Users\%user%\AppData\Local\Zed\prompts\
         Recursive: true
-        Comment: 'Saved prompts and prompt templates for the Zed Assistant/Agent'
+        Comment: 'Saved prompts and rules for the Zed Agent (prompts-library-db.0.mdb)'
+    -
+        Name: Zed Agent Threads
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Zed\threads\
+        Recursive: true
+        Comment: 'Native Zed agent conversations (threads.db plus any -wal and -shm sidecars)'
+    -
+        Name: Zed Text Threads
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Zed\conversations\
+        Recursive: true
+        Comment: 'Assistant text threads saved by older Zed versions'
     -
         Name: Zed Databases
         Category: Apps
         Path: C:\Users\%user%\AppData\Local\Zed\db\
         Recursive: true
-        Comment: 'Local SQLite databases storing workspace state and channel/thread metadata'
+        Comment: 'Local SQLite databases storing workspace state and thread metadata (the conversations themselves are in threads\)'
     -
         Name: Zed Logs
         Category: Apps
@@ -50,8 +62,11 @@ Targets:
 # Documentation
 # https://github.com/zed-industries/zed/blob/main/crates/paths/src/paths.rs
 #   - config_dir() resolves to %APPDATA%\Zed on Windows (settings.json, settings_backup.json,
-#     keymap.json, tasks.json, debug.json, AGENTS.md, prompts\)
-#   - data_dir() resolves to %LOCALAPPDATA%\Zed on Windows (db\, logs\, external_agents\)
+#     keymap.json, tasks.json, debug.json, AGENTS.md)
+#   - data_dir() resolves to %LOCALAPPDATA%\Zed on Windows (threads\, prompts\, db\, logs\,
+#     external_agents\, and conversations\ in older versions)
+# https://github.com/zed-industries/zed/blob/main/crates/agent/src/db.rs
+#   - ThreadsDatabase opens data_dir()\threads\threads.db
 #
 # Per-repository rule files (.rules, AGENTS.md, .zed\settings.json) live at arbitrary project
 # roots across disk and are not swept recursively.
