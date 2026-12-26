@@ -1,6 +1,6 @@
 Description: AppXPackages
 Author: Nisarg Suthar
-Version: 1.1
+Version: 1.2
 Id: cda2c952-8d98-456b-8572-019b1c71359e
 RecreateDirectories: true
 Targets:
@@ -27,8 +27,7 @@ Targets:
         Category: Apps
         Path: C:\ProgramData\Microsoft\Windows\AppRepository\
         Recursive: true
-        FileMask: StateRepository-*.srd
-        Comment: "Locates the StateRepository .srd databases."
+        Comment: "Locates the StateRepository databases with their -wal and -shm files, the per-package .xml files and the Packages folder."
     -
         Name: ProgramData Packages for AppX
         Category: Apps
@@ -39,3 +38,4 @@ Targets:
 # Documentation
 # https://www.tenforums.com/software-apps/163591-windowsapps-deleted-other-subfolders.html
 # https://github.com/ydkhatri/Appx-Analysis
+# https://tmurgent.com/TmBlog/?p=3618
