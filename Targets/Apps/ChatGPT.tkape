@@ -1,6 +1,6 @@
-Description: A Target to collect files related to ChatGPT Desktop
-Author: ogmini
-Version: 1.0
+Description: A Target to collect files related to ChatGPT Desktop (older OpenAI.ChatGPT-Desktop package and current OpenAI.Codex package)
+Author: ogmini, Adil Ali
+Version: 1.1
 Id: 7e0d5a5f-66d1-46aa-9f1c-6cbfe9fe35ac
 RecreateDirectories: true
 Targets:
@@ -35,6 +35,26 @@ Targets:
         Path: C:\Users\%user%\AppData\Local\Packages\OpenAI.ChatGPT-Desktop_2p2nqsd0c76g0\Settings
         FileMask: "settings.dat"
         Comment: "Retrieves settings.dat which is an Application Registry"
+    -
+        Name: ChatGPT (OpenAI.Codex package) Logs
+        Category: Logs
+        Path: C:\Users\%user%\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\LocalCache\Local\Codex\Logs
+        Recursive: true
+        FileMask: "*.log"
+        Comment: "Logs of the current ChatGPT desktop app, which installs as package OpenAI.Codex"
+    -
+        Name: ChatGPT (OpenAI.Codex package) Roaming Data
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\LocalCache\Roaming\Codex
+        Recursive: true
+        FileMask: "*"
+        Comment: "Electron profile data of the current ChatGPT desktop app"
+    -
+        Name: ChatGPT (OpenAI.Codex package) Global State
+        Category: Apps
+        Path: C:\Users\%user%\.codex
+        FileMask: ".codex-global-state.json*"
+        Comment: "Global state file of the current ChatGPT desktop app, with its .bak copy where present"
 
 # Documentation
 # https://ogmini.github.io/2025/01/20/David-Cowen-Sunday-Funday-ChatGPT.html
