@@ -1,0 +1,163 @@
+Description: Google Antigravity conversations, agent artifacts and transcripts, MCP configuration, rules, editor state, local file history, and logs
+Author: MCarraroDev
+Version: 1.0
+Id: 58b967ec-25cf-466a-9059-0a5691cbae98
+RecreateDirectories: true
+Targets:
+    -
+        Name: Antigravity Conversations
+        Category: Apps
+        Path: C:\Users\%user%\.gemini\antigravity*\conversations\
+        Recursive: true
+        Comment: 'One store per conversation: serialized <id>.pb files, or <id>.db SQLite databases (with -wal and -shm) on newer builds'
+    -
+        Name: Antigravity Agent Artifacts and Transcripts
+        Category: Apps
+        Path: C:\Users\%user%\.gemini\antigravity*\brain\
+        Recursive: true
+        Comment: 'One folder per conversation: plans, task lists and walkthroughs with their earlier revisions (*.resolved.N), images, and .system_generated\ holding transcript.jsonl, transcript_full.jsonl, messages and task logs'
+    -
+        Name: Antigravity Implicit Context
+        Category: Apps
+        Path: C:\Users\%user%\.gemini\antigravity*\implicit\
+        Recursive: true
+        Comment: 'Serialized .pb stores kept apart from the user-visible conversations'
+    -
+        Name: Antigravity Conversation Annotations
+        Category: Apps
+        Path: C:\Users\%user%\.gemini\antigravity*\annotations\
+        Recursive: true
+        Comment: 'Per-conversation .pbtxt metadata'
+    -
+        Name: Antigravity Knowledge Items
+        Category: Apps
+        Path: C:\Users\%user%\.gemini\antigravity*\knowledge\
+        Recursive: true
+        Comment: 'Knowledge the agent keeps between conversations'
+    -
+        Name: Antigravity Code Tracker
+        Category: Apps
+        Path: C:\Users\%user%\.gemini\antigravity*\code_tracker\
+        Recursive: true
+        Comment: 'Copies of workspace files tracked by the agent'
+    -
+        Name: Antigravity Scratch Files
+        Category: Apps
+        Path: C:\Users\%user%\.gemini\antigravity*\scratch\
+        Recursive: true
+        Comment: 'Working files and scripts written by the agent outside a project. Can be large'
+    -
+        Name: Antigravity HTML Artifacts
+        Category: Apps
+        Path: C:\Users\%user%\.gemini\antigravity*\html_artifacts\
+        Recursive: true
+        Comment: 'HTML artifacts folder'
+    -
+        Name: Antigravity Context State
+        Category: Apps
+        Path: C:\Users\%user%\.gemini\antigravity*\context_state\
+        Recursive: true
+        Comment: 'Agent context state folder'
+    -
+        Name: Antigravity Installation ID
+        Category: Apps
+        Path: C:\Users\%user%\.gemini\antigravity*\
+        FileMask: 'installation_id'
+        Comment: 'Identifier of the installation'
+    -
+        Name: Antigravity Agent State
+        Category: Apps
+        Path: C:\Users\%user%\.gemini\antigravity*\
+        FileMask: '*.pb*'
+        Comment: 'Conversation summaries, agent state and user settings (.pb and .pbtxt)'
+    -
+        Name: Antigravity Legacy MCP Configuration
+        Category: Apps
+        Path: C:\Users\%user%\.gemini\antigravity*\
+        FileMask: 'mcp_config.json'
+        Comment: 'MCP server configuration used by older builds. Can contain API keys'
+    -
+        Name: Antigravity Browser Allowlist
+        Category: Apps
+        Path: C:\Users\%user%\.gemini\antigravity*\
+        FileMask: 'browserAllowlist.txt'
+        Comment: 'Sites the browser agent is allowed to open'
+    -
+        Name: Antigravity Shared Configuration
+        Category: Apps
+        Path: C:\Users\%user%\.gemini\config\
+        Recursive: true
+        Comment: 'Current global mcp_config.json (can contain API keys), project definitions, skills and rules'
+    -
+        Name: Antigravity Global Rules (GEMINI.md)
+        Category: Apps
+        Path: C:\Users\%user%\.gemini\
+        FileMask: 'GEMINI.md'
+        Comment: 'User-level instructions loaded into every session. Shared with Gemini CLI'
+    -
+        Name: Antigravity Global Rules (AGENTS.md)
+        Category: Apps
+        Path: C:\Users\%user%\.gemini\
+        FileMask: 'AGENTS.md'
+        Comment: 'User-level instructions loaded into every session'
+    -
+        Name: Antigravity Global State Database
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Antigravity*\User\globalStorage\
+        FileMask: 'state.vscdb*'
+        Comment: 'VS Code-compatible SQLite database with recently opened paths, conversation summaries and account status. Can contain an OAuth token'
+    -
+        Name: Antigravity Global Storage JSON
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Antigravity*\User\globalStorage\
+        FileMask: 'storage.json'
+        Comment: 'Window state, recently opened workspaces and profile metadata'
+    -
+        Name: Antigravity Workspace State Databases
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Antigravity*\User\workspaceStorage\*\
+        FileMask: 'state.vscdb*'
+        Comment: 'Per-workspace SQLite state databases'
+    -
+        Name: Antigravity Workspace Mapping
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Antigravity*\User\workspaceStorage\*\
+        FileMask: 'workspace.json'
+        Comment: 'Maps each hashed workspaceStorage folder to its workspace path'
+    -
+        Name: Antigravity Local File History
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Antigravity*\User\History\
+        Recursive: true
+        Comment: 'Timeline copies of edited files (VS Code local history)'
+    -
+        Name: Antigravity User Settings
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Antigravity*\User\
+        FileMask: 'settings.json'
+        Comment: 'User-level editor and extension settings'
+    -
+        Name: Antigravity Logs
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Antigravity*\logs\
+        Recursive: true
+        Comment: 'Main process, language server, terminal, extension host and Git logs, one folder per session'
+    -
+        Name: Antigravity Installed Extensions
+        Category: Apps
+        Path: C:\Users\%user%\.antigravity*\extensions\
+        FileMask: 'extensions.json'
+        Comment: 'Installed extensions with version and install time. Extension code is not collected'
+
+# Documentation
+# https://antigravity.google/docs/mcp/ - Global MCP configuration at %USERPROFILE%\.gemini\config\mcp_config.json
+# https://antigravity.google/docs/customization-discovery/ - Global rules, skills and hooks
+#
+# Agent data is stored in %USERPROFILE%\.gemini\antigravity\ and %USERPROFILE%\.gemini\antigravity-ide\, and editor data in
+# %APPDATA%\Antigravity\ and %APPDATA%\Antigravity IDE\. The wildcards cover both, plus sibling folders such as
+# antigravity-backup. The folder layout was observed on Windows 11 with Antigravity 2.42.0. Google does not document the
+# format of the .pb stores.
+#
+# Per-workspace configuration (<workspace>\.agents\) is stored in arbitrary project folders and is not collected.
+#
+# Deliberately not collected: .gemini\oauth_creds.json (credentials), antigravity*\bin\ (helper binaries) and extension code.
