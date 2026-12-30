@@ -1,0 +1,157 @@
+Description: LM Studio local LLM chats, attached files, API server logs, MCP configuration, model inventory, and Bionic agent sessions
+Author: MCarraroDev
+Version: 1.0
+Id: e7875d0d-7a71-4ab6-ba53-ed088c5de48c
+RecreateDirectories: true
+Targets:
+    -
+        Name: LM Studio Conversations
+        Category: Apps
+        Path: C:\Users\%user%\.lmstudio\conversations\
+        Recursive: true
+        Comment: 'One <epoch>.conversation.json per chat with system prompt, messages, model settings and timestamps'
+    -
+        Name: LM Studio Conversations (Legacy Location)
+        Category: Apps
+        Path: C:\Users\%user%\.cache\lm-studio\conversations\
+        Recursive: true
+        Comment: 'Data folder used by older builds'
+    -
+        Name: LM Studio User Files
+        Category: Apps
+        Path: C:\Users\%user%\.lmstudio\user-files\
+        Recursive: true
+        Comment: 'Files attached to chats, each with a .metadata.json sidecar'
+    -
+        Name: LM Studio Scratchpads
+        Category: Apps
+        Path: C:\Users\%user%\.lmstudio\scratchpads\
+        Recursive: true
+        Comment: 'Files read or written by tools during chats, including Python runs. Can be large'
+    -
+        Name: LM Studio Working Directories
+        Category: Apps
+        Path: C:\Users\%user%\.lmstudio\working-directories\
+        Recursive: true
+        Comment: 'Per-chat working folders'
+    -
+        Name: LM Studio Server Logs
+        Category: Apps
+        Path: C:\Users\%user%\.lmstudio\server-logs\
+        Recursive: true
+        Comment: 'Local API server logs in <YYYY-MM>\<YYYY-MM-DD>.<n>.log. Can include request contents, depending on the logging settings'
+    -
+        Name: LM Studio Configuration Presets
+        Category: Apps
+        Path: C:\Users\%user%\.lmstudio\config-presets\
+        Recursive: true
+        Comment: 'Saved presets with system prompts and inference parameters'
+    -
+        Name: LM Studio MCP Configuration
+        Category: Apps
+        Path: C:\Users\%user%\.lmstudio\
+        FileMask: 'mcp.json'
+        Comment: 'MCP servers available to the model. Can contain API keys'
+    -
+        Name: LM Studio Settings
+        Category: Apps
+        Path: C:\Users\%user%\.lmstudio\
+        FileMask: 'settings.json'
+        Comment: 'User settings, including the models folder. Can contain a Hugging Face token'
+    -
+        Name: LM Studio Internal State
+        Category: Apps
+        Path: C:\Users\%user%\.lmstudio\.internal\
+        FileMask: '*.json'
+        Comment: 'Model index, download history, collections, API server configuration (port, network interface, CORS, logging) and version history'
+    -
+        Name: LM Studio Retrieval Database
+        Category: Apps
+        Path: C:\Users\%user%\.lmstudio\.internal\
+        FileMask: 'retrieval-database.db*'
+        Comment: 'SQLite database used for document retrieval (RAG), including -wal and -shm'
+    -
+        Name: LM Studio UI State
+        Category: Apps
+        Path: C:\Users\%user%\.lmstudio\.internal\ui-state\
+        Recursive: true
+        Comment: 'Window and tab state'
+    -
+        Name: LM Studio Home Pointer
+        Category: Apps
+        Path: C:\Users\%user%\
+        FileMask: '.lmstudio-home-pointer'
+        Comment: 'Path of the LM Studio data folder. Check it first if .lmstudio is missing or was moved'
+    -
+        Name: LM Studio Application Logs
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\LM Studio\logs\
+        Recursive: true
+        Comment: 'Main process log with application starts and updates'
+    -
+        Name: LM Studio Application Settings
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\LM Studio\
+        FileMask: 'settings.json'
+        Comment: 'Settings of older builds. Can contain a Hugging Face token'
+    -
+        Name: LM Studio Bionic Sessions
+        Category: Apps
+        Path: C:\Users\%user%\.lmstudio\apps\bionic\.internal\
+        FileMask: '*.sqlite*'
+        Comment: 'Session databases (ng-sessions.sqlite, bionic.sqlite), including -wal and -shm'
+    -
+        Name: LM Studio Bionic Internal State
+        Category: Apps
+        Path: C:\Users\%user%\.lmstudio\apps\bionic\.internal\
+        FileMask: '*.json'
+        Comment: 'Recent projects, project registry, settings, model index and download history'
+    -
+        Name: LM Studio Bionic Projects
+        Category: Apps
+        Path: C:\Users\%user%\.lmstudio\apps\bionic\projects\
+        Recursive: true
+        Comment: 'Project definitions'
+    -
+        Name: LM Studio Bionic Conversations
+        Category: Apps
+        Path: C:\Users\%user%\.lmstudio\apps\bionic\conversations\
+        Recursive: true
+        Comment: 'Conversation files'
+    -
+        Name: LM Studio Bionic User Files
+        Category: Apps
+        Path: C:\Users\%user%\.lmstudio\apps\bionic\user-files\
+        Recursive: true
+        Comment: 'Files attached to sessions'
+    -
+        Name: LM Studio Bionic Server Logs
+        Category: Apps
+        Path: C:\Users\%user%\.lmstudio\apps\bionic\server-logs\
+        Recursive: true
+        Comment: 'Local server logs'
+    -
+        Name: LM Studio Bionic Settings
+        Category: Apps
+        Path: C:\Users\%user%\.lmstudio\apps\bionic\
+        FileMask: 'settings.json'
+        Comment: 'User settings'
+    -
+        Name: LM Studio Bionic Application Logs
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Roaming\Bionic\logs\
+        Recursive: true
+        Comment: 'Main process logs'
+
+# Documentation
+# https://lmstudio.ai/docs/app/basics/chat - Conversations at %USERPROFILE%\.lmstudio\conversations
+# https://lmstudio.ai/docs/app/presets - Presets at %USERPROFILE%\.lmstudio\config-presets
+# https://lmstudio.ai/docs/app/mcp - MCP servers in mcp.json
+#
+# The remaining paths were observed on Windows 11 with LM Studio 0.4.32. Bionic is a separate application that keeps its
+# data under .lmstudio\apps\bionic\.
+#
+# Model files are not collected because they are usually several GB each. model-index-cache.json lists the models on disk
+# and single-downloads-info.json and download-jobs-info.json record downloads.
+#
+# Deliberately not collected: credentials\ (MCP OAuth data), .internal\lms-key-2 (local key), extensions\ and bin\ (runtimes).
